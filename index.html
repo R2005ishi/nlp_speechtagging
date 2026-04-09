@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-error-container": "#6e0523",
+                    "secondary-dim": "#4c545f",
+                    "background": "#f9f9fa",
+                    "surface-container": "#eceef0",
+                    "inverse-on-surface": "#9c9d9e",
+                    "secondary-fixed": "#dbe3f1",
+                    "error-dim": "#6b0221",
+                    "surface-container-low": "#f2f4f5",
+                    "on-surface": "#2f3335",
+                    "outline-variant": "#aeb2b5",
+                    "secondary-container": "#dbe3f1",
+                    "on-secondary-fixed": "#38404b",
+                    "primary-fixed": "#dfe3e7",
+                    "on-background": "#2f3335",
+                    "primary-container": "#dfe3e7",
+                    "surface-dim": "#d7dadd",
+                    "tertiary": "#635c70",
+                    "inverse-surface": "#0c0e0f",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary-dim": "#565064",
+                    "on-tertiary": "#fdf7ff",
+                    "secondary-fixed-dim": "#cdd5e3",
+                    "primary": "#5b6063",
+                    "secondary": "#57606b",
+                    "surface-container-high": "#e6e8ea",
+                    "tertiary-fixed": "#eee4fd",
+                    "error": "#a8364b",
+                    "tertiary-container": "#eee4fd",
+                    "on-error": "#fff7f7",
+                    "on-tertiary-fixed": "#464053",
+                    "on-secondary-container": "#4a525e",
+                    "tertiary-fixed-dim": "#e0d6ee",
+                    "inverse-primary": "#f6fafe",
+                    "on-primary-container": "#4d5256",
+                    "outline": "#777b7e",
+                    "surface-container-highest": "#dfe3e5",
+                    "surface-bright": "#f9f9fa",
+                    "on-primary": "#f5f9fd",
+                    "primary-fixed-dim": "#d1d5d9",
+                    "surface-variant": "#dfe3e5",
+                    "on-primary-fixed": "#3b4043",
+                    "surface": "#f9f9fa",
+                    "error-container": "#f97386",
+                    "on-secondary": "#f7f9ff",
+                    "on-tertiary-container": "#585266",
+                    "on-primary-fixed-variant": "#575c5f",
+                    "on-tertiary-fixed-variant": "#635c70",
+                    "on-surface-variant": "#5b6062",
+                    "primary-dim": "#4f5457",
+                    "on-secondary-fixed-variant": "#545c68",
+                    "surface-tint": "#5b6063"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f9f9fa;
+        }
+        .headline-font { font-family: 'Manrope', sans-serif; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface">
+<!-- TopAppBar from JSON -->
+<header class="bg-slate-50/80 dark:bg-slate-950/80 backdrop-blur-xl fixed top-0 w-full z-50">
+<div class="flex justify-between items-center px-8 h-20 max-w-[1440px] mx-auto">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-slate-700 dark:text-slate-300">menu_book</span>
+<span class="text-xl font-bold tracking-tighter text-slate-900 dark:text-slate-50 headline-font">Lexical Layer</span>
+</div>
+<nav class="hidden md:flex items-center space-x-8">
+<a class="text-slate-900 dark:text-white border-b-2 border-slate-900 dark:border-white font-manrope tracking-tight font-semibold py-1" href="#">Workspace</a>
+<a class="text-slate-500 dark:text-slate-400 font-manrope tracking-tight font-semibold hover:text-slate-900 dark:hover:text-white transition-colors duration-200 py-1" href="#">Documentation</a>
+</nav>
+</div>
+</header>
+<!-- NavigationDrawer from JSON (Desktop Sidebar Layout) -->
+<aside class="hidden lg:flex flex-col p-4 space-y-2 h-screen w-64 fixed left-0 top-0 bg-slate-100 dark:bg-slate-900 pt-24">
+<div class="px-4 mb-6">
+<h2 class="text-lg font-manrope font-bold text-slate-800">Analyzer</h2>
+</div>
+<a class="flex items-center gap-3 px-4 py-2.5 bg-white dark:bg-slate-800 text-slate-900 dark:text-white rounded-lg shadow-sm font-inter text-sm font-medium hover:scale-[1.02] transition-transform active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined">edit_note</span>
+<span>Workspace</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 text-slate-500 dark:text-slate-400 font-inter text-sm font-medium hover:bg-slate-200/50 dark:hover:bg-slate-800/50 hover:scale-[1.02] transition-transform active:scale-95 duration-150" href="#saved-corpus">
+<span class="material-symbols-outlined">inventory_2</span>
+<span>Saved Corpus</span>
+</a>
+</aside>
+<main class="lg:ml-64 pt-32 pb-24 px-6 md:px-12">
+<div class="max-w-4xl mx-auto">
+<!-- Hero Header -->
+<div class="mb-12">
+<div class="flex items-center gap-4 mb-4">
+<div class="w-12 h-12 rounded-xl bg-gradient-to-br from-primary to-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary text-2xl" data-weight="fill" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</div>
+<div>
+<h1 class="text-3xl font-extrabold tracking-tight headline-font text-on-surface">POS Tagging Analyzer</h1>
+<p class="text-on-surface-variant font-medium">Enter a sentence to analyze its grammatical structure</p>
+</div>
+</div>
+</div>
+<!-- Main Input Analysis Card -->
+<section class="bg-surface-container-lowest rounded-[1.5rem] p-8 transition-all duration-300">
+<div class="space-y-6">
+<div class="relative">
+<textarea id="inputText" class="w-full min-h-[160px] p-6 bg-surface-container-low border-none rounded-xl text-lg font-body leading-relaxed text-on-surface placeholder:text-outline-variant focus:ring-2 focus:ring-primary-dim/20 focus:bg-surface-container-lowest transition-all duration-200 resize-none" placeholder="e.g., The quick brown fox jumps over the lazy dog."></textarea>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-4">
+<button id="analyzeBtn" class="bg-primary text-on-primary px-8 py-3.5 rounded-lg font-semibold flex items-center gap-2 hover:opacity-90 active:scale-[0.98] transition-all duration-200 shadow-sm">
+<span class="material-symbols-outlined">analytics</span>
+                                Analyze Sentence
+                            </button>
+<button id="clearBtn" class="bg-surface-container-high text-on-surface-variant px-6 py-3.5 rounded-lg font-semibold hover:bg-surface-dim transition-colors">
+                                Clear
+                            </button>
+</div>
+<div id="loadingIndicator" class="flex items-center gap-2 text-on-surface-variant hidden">
+<span class="material-symbols-outlined animate-spin text-primary">progress_activity</span>
+<span class="text-sm font-medium">Processing syntax...</span>
+</div>
+</div>
+</div>
+<div class="mt-12">
+<h3 class="text-xs font-bold uppercase tracking-widest text-outline mb-6">Linguistic Mapping</h3>
+<div id="outputArea" class="flex flex-wrap gap-x-4 gap-y-6 items-end leading-relaxed text-lg">
+    <!-- Results will be placed here -->
+</div>
+</div>
+</section>
+<!-- Statistics Bento Grid -->
+<section class="mt-8 grid grid-cols-1 md:grid-cols-4 gap-4">
+<div class="bg-secondary-fixed p-6 rounded-xl border border-secondary-fixed-dim/20">
+<div class="flex justify-between items-start mb-2">
+<span class="text-xs font-bold uppercase tracking-wider text-on-secondary-fixed-variant">Nouns</span>
+<span class="material-symbols-outlined text-on-secondary-fixed opacity-50">label</span>
+</div>
+<div id="nounCount" class="text-2xl font-extrabold headline-font text-on-secondary-fixed">0</div>
+</div>
+<div class="bg-[#E8F5E9] p-6 rounded-xl">
+<div class="flex justify-between items-start mb-2">
+<span class="text-xs font-bold uppercase tracking-wider text-[#2E7D32]">Verbs</span>
+<span class="material-symbols-outlined text-[#2E7D32] opacity-50">directions_run</span>
+</div>
+<div id="verbCount" class="text-2xl font-extrabold headline-font text-[#1B5E20]">0</div>
+</div>
+<div class="bg-[#FFF3E0] p-6 rounded-xl">
+<div class="flex justify-between items-start mb-2">
+<span class="text-xs font-bold uppercase tracking-wider text-[#E65100]">Adjectives</span>
+<span class="material-symbols-outlined text-[#E65100] opacity-50">palette</span>
+</div>
+<div id="adjCount" class="text-2xl font-extrabold headline-font text-[#BF360C]">0</div>
+</div>
+<div class="bg-tertiary-fixed p-6 rounded-xl">
+<div class="flex justify-between items-start mb-2">
+<span class="text-xs font-bold uppercase tracking-wider text-on-tertiary-fixed-variant">Adverbs</span>
+<span class="material-symbols-outlined text-on-tertiary-fixed-variant opacity-50">speed</span>
+</div>
+<div id="advCount" class="text-2xl font-extrabold headline-font text-on-tertiary-fixed">0</div>
+</div>
+</section>
+<!-- Saved Corpus Section -->
+<section id="saved-corpus" class="mt-16 bg-surface-container-lowest rounded-[1.5rem] p-8 shadow-sm">
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-primary">inventory_2</span>
+<h3 class="text-xl font-bold tracking-tight headline-font text-on-surface">Saved Corpus</h3>
+<span id="corpusCount" class="ml-auto bg-primary-container text-on-primary-container px-3 py-1 rounded-full text-sm font-bold">0</span>
+</div>
+<div id="savedCorpusList" class="space-y-3 max-h-[400px] overflow-y-auto pr-2">
+    <p id="emptyCorpusMsg" class="text-on-surface-variant font-medium text-sm italic">No analysis history yet. Process sentences to build your corpus.</p>
+</div>
+</section>
+<!-- Features / Info section -->
+<section class="mt-16 grid grid-cols-1 md:grid-cols-2 gap-8">
+<div class="p-8 rounded-2xl bg-surface-container-low">
+<h4 class="headline-font font-bold text-xl mb-4">Precision Analysis</h4>
+<p class="text-on-surface-variant leading-relaxed text-sm">
+                        Our model uses the Lexical Layer AI engine to identify grammatical nuances with 99.4% accuracy across specialized terminology and creative prose alike.
+                    </p>
+</div>
+<div class="p-8 rounded-2xl bg-surface-container-high">
+<h4 class="headline-font font-bold text-xl mb-4">Export Capabilities</h4>
+<p class="text-on-surface-variant leading-relaxed text-sm">
+                        Download your parsed corpora in JSON, XML, or CSV formats for seamless integration into your research pipelines and linguistic databases.
+                    </p>
+</div>
+</section>
+</div>
+</main>
+<!-- Footer from JSON -->
+<footer class="bg-slate-50 dark:bg-slate-950 w-full border-t border-slate-200/10">
+<div class="max-w-7xl mx-auto py-12 px-8 flex flex-col md:flex-row justify-between items-center gap-6">
+<p class="font-inter text-xs tracking-wide text-slate-400 dark:text-slate-600 uppercase">
+                © 2024 Lexical Layer AI. Editorial Precision for Language.
+            </p>
+<div class="flex gap-8">
+<a class="font-inter text-xs tracking-wide text-slate-400 dark:text-slate-500 hover:underline transition-opacity" href="#">Privacy Policy</a>
+<a class="font-inter text-xs tracking-wide text-slate-400 dark:text-slate-500 hover:underline transition-opacity" href="#">Terms of Service</a>
+<a class="font-inter text-xs tracking-wide text-slate-400 dark:text-slate-500 hover:underline transition-opacity" href="#">Linguistic API</a>
+</div>
+</div>
+</footer>
+<script>
+    const inputText = document.getElementById('inputText');
+    const analyzeBtn = document.getElementById('analyzeBtn');
+    const savedCorpusList = document.getElementById('savedCorpusList');
+    const emptyCorpusMsg = document.getElementById('emptyCorpusMsg');
+    const corpusCount = document.getElementById('corpusCount');
+    let totalCorpusItems = 0;
+    const clearBtn = document.getElementById('clearBtn');
+    const loadingIndicator = document.getElementById('loadingIndicator');
+    const outputArea = document.getElementById('outputArea');
+    
+    const countElements = {
+        'NOUN': document.getElementById('nounCount'),
+        'VERB': document.getElementById('verbCount'),
+        'ADJ': document.getElementById('adjCount'),
+        'ADV': document.getElementById('advCount')
+    };
+
+    const posStyles = {
+        'NOUN': 'bg-secondary-fixed text-on-secondary-fixed',
+        'VERB': 'bg-[#E8F5E9] text-[#2E7D32]',
+        'ADJ': 'bg-[#FFF3E0] text-[#E65100]',
+        'ADV': 'bg-tertiary-fixed text-on-tertiary-fixed',
+        'DEFAULT': 'bg-surface-container-high text-on-surface-variant'
+    };
+
+    analyzeBtn.addEventListener('click', async () => {
+        const text = inputText.value.trim();
+        if (!text) return;
+
+        // Show loading
+        loadingIndicator.classList.remove('hidden');
+        outputArea.innerHTML = '';
+        Object.values(countElements).forEach(el => el.textContent = '0');
+
+        try {
+            const response = await fetch('http://localhost:5000/analyze', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ text })
+            });
+            const data = await response.json();
+            
+            if (data.tokens) {
+                // Update stats
+                for (const pos in countElements) {
+                    countElements[pos].textContent = (data.stats[pos] || 0).toString().padStart(2, '0');
+                }
+
+                // Render chips
+                data.tokens.forEach(token => {
+                    const style = posStyles[token.pos] || posStyles['DEFAULT'];
+                    
+                    const div = document.createElement('div');
+                    div.className = 'flex flex-col items-center gap-1.5';
+                    div.innerHTML = `
+                        <span class="px-3 py-1 ${style} rounded-full text-[0.6875rem] font-bold tracking-wider uppercase scale-[1.02]">
+                            ${token.pos}
+                        </span>
+                        <span class="font-medium text-on-surface">${token.word}</span>
+                    `;
+                    outputArea.appendChild(div);
+                });
+
+                // Add to corpus
+                if (emptyCorpusMsg) {
+                    emptyCorpusMsg.style.display = 'none';
+                }
+                const corpusItem = document.createElement('div');
+                corpusItem.className = 'p-4 bg-surface-container-low rounded-xl text-on-surface font-body text-md shadow-sm border border-surface-container-highest';
+                corpusItem.textContent = text;
+                savedCorpusList.prepend(corpusItem);
+                
+                totalCorpusItems++;
+                corpusCount.textContent = totalCorpusItems;
+            }
+        } catch (error) {
+            console.error('Error analyzing content:', error);
+            outputArea.innerHTML = '<span class="text-error">An error occurred connecting to the API. Make sure the python server is running.</span>';
+        } finally {
+            // Hide loading
+            loadingIndicator.classList.add('hidden');
+        }
+    });
+
+    clearBtn.addEventListener('click', () => {
+        inputText.value = '';
+        outputArea.innerHTML = '';
+        Object.values(countElements).forEach(el => el.textContent = '0');
+    });
+</script>
+</body></html>
